@@ -161,13 +161,18 @@ export function MapView({ routeId, layer, className, customRoute, syncKey, gridM
     const instance = map.current
     ;(instance.getSource('andes-routes') as GeoJSONSource | undefined)?.setData(features)
     ;(instance.getSource('andes-waypoints') as GeoJSONSource | undefined)?.setData(waypointFeatures)
-    ;(instance.getSource('andes-route-markers') as GeoJSONSource | undefined)?.setData(routeMarkerFeatures)
-    ;(instance.getSource('andes-weather-segments') as GeoJSONSource | undefined)?.setData(weatherSegmentFeatures)
     if (previousRouteId.current !== routeId && !(customRoute && customRoute.length > 1)) {
       instance.fitBounds(routeBounds(activeRoute.coords), { padding: 55, maxZoom: 12, duration: 450 })
     }
     previousRouteId.current = routeId
-  }, [features, waypointFeatures, routeMarkerFeatures, weatherSegmentFeatures, loaded, customRoute, routeId, activeRoute])
+  }, [features, waypointFeatures, loaded, customRoute, routeId, activeRoute])
+
+  useEffect(() => {
+    if (!loaded || !map.current) return
+    const instance = map.current
+    ;(instance.getSource('andes-route-markers') as GeoJSONSource | undefined)?.setData(routeMarkerFeatures)
+    ;(instance.getSource('andes-weather-segments') as GeoJSONSource | undefined)?.setData(weatherSegmentFeatures)
+  }, [routeMarkerFeatures, weatherSegmentFeatures, loaded])
 
   useEffect(() => {
     if (!loaded || !map.current) return
