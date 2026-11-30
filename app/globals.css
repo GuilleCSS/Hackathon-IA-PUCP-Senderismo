@@ -1145,10 +1145,10 @@ h3 {
 .saved-image { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .route-scenery::after,
 .saved-image::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgba(6,15,16,0.02) 15%, rgba(6,15,16,0.88) 100%); }
-.route-card-1 .route-scenery { background-image: linear-gradient(145deg, #426b69, #172c31 55%, #163d43); }
-.route-card-2 .route-scenery { background-image: linear-gradient(145deg, #587b7d, #234548 55%, #173339); }
-.route-card-3 .route-scenery { background-image: linear-gradient(145deg, #718479, #2c4942 55%, #172c2b); }
-.route-card-4 .route-scenery { background-image: linear-gradient(145deg, #756b55, #39483c 55%, #192b27); }
+.route-card-1 .route-scenery { background-image: url('/images/laguna-69.png'); }
+.route-card-2 .route-scenery { background-image: url('/images/laguna-paron.png'); }
+.route-card-3 .route-scenery { background-image: url('/images/laguna-churup.png'); }
+.route-card-4 .route-scenery { background-image: url('/images/laguna-wilcacocha.png'); }
 .route-rank { position: absolute; z-index: 1; top: 10px; left: 10px; color: rgba(255,255,255,0.78); font-size: 8px; }
 .route-card-content { position: relative; z-index: 1; display: grid; gap: 6px; padding: 12px; }
 .route-place { display: flex; align-items: center; justify-content: space-between; gap: 7px; font-size: 13px; font-weight: 620; }
@@ -1336,8 +1336,8 @@ input[type="time"] {
 .saved-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .saved-card { position: relative; overflow: hidden; }
 .saved-image { position: relative; height: 150px; }
-.saved-image.saved-laguna69 { background: linear-gradient(150deg,#799b92,#274d4c 52%,#162d32); }
-.saved-image.saved-paron { background: linear-gradient(145deg,#72999a,#28565b 55%,#152f39); }
+.saved-image.saved-laguna69 { background-image: url('/images/laguna-69.png'); }
+.saved-image.saved-paron { background-image: url('/images/laguna-paron.png'); }
 .saved-body { display: grid; gap: 6px; padding: 13px; }
 .saved-body .eyebrow { color: var(--muted); }
 .saved-body h3 { font-size: 16px; }
@@ -1454,6 +1454,7 @@ input[type="time"] {
   .subhead { max-width: 330px; }
   .map-stage { height: 370px; min-height: 330px; }
   .map-overlay-top { inset: 9px 8px auto; gap: 5px; }
+  .map-top-right { display: none; }
   .map-live-tag,.time-tag,.layer-button { min-height: 28px; padding-right: 7px; padding-left: 7px; font-size: 7px; }
   .layer-button { gap: 4px; }
   .map-bottom-card { right: 8px; bottom: 45px; left: 8px; min-height: 55px; gap: 7px; padding: 7px; }
