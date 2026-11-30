@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'AndesWindow AI — Planificación meteorológica de montaña',
+  description: 'Plataforma inteligente de planificación de expediciones andinas con pronósticos de alta resolución, análisis por tramos y ventanas de salida.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
+  colorScheme: 'dark light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
+    { media: '(prefers-color-scheme: light)', color: '#f2f6f4' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a1113' },
   ],
 }
 

@@ -1,12 +1,11 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Map as MapLibreMap, AttributionControl, setWorkerUrl, type Map as MlMap, type GeoJSONSource } from 'maplibre-gl'
+import { Map as MapLibreMap, AttributionControl, type Map as MlMap, type GeoJSONSource } from 'maplibre-gl'
 import { Activity, LocateFixed, MapPin, Minus, Plus, RotateCcw, Waves } from 'lucide-react'
 import { routes, type RouteInfo } from '@/lib/andes-demo'
 import { cn } from '@/lib/utils'
 
-setWorkerUrl('/maplibre-gl-worker.mjs')
 const syncGroups = new Map<string, Set<MlMap>>()
 
 type Props = { routeId: string; layer: string; className?: string; customRoute?: [number, number][]; syncKey?: string; onPoint?: (point: { lng: number; lat: number }) => void; onRoutePoint?: (point: [number, number]) => void }
@@ -100,8 +99,8 @@ export function MapView({ routeId, layer, className, customRoute, syncKey, onPoi
   const reset = () => map.current?.flyTo({ center: [-77.48, -9.46], zoom: 9.3, pitch: 38, bearing: -10, duration: 750 })
   const gradient = layer === 'temperature' ? 'radial-gradient(ellipse at 40% 38%,rgba(245,115,74,.35),rgba(247,180,85,.1) 29%,transparent 55%),radial-gradient(ellipse at 70% 70%,rgba(68,142,246,.22),transparent 36%)' : layer === 'humidity' ? 'radial-gradient(ellipse at 43% 45%,rgba(68,142,246,.38),transparent 40%),radial-gradient(ellipse at 74% 68%,rgba(70,212,154,.25),transparent 35%)' : layer === 'wind' || layer === 'direction' || layer === 'u' || layer === 'v' ? 'radial-gradient(ellipse at 65% 42%,rgba(70,212,154,.25),transparent 38%),radial-gradient(ellipse at 30% 70%,rgba(102,181,255,.18),transparent 38%)' : layer === 'favorable' ? 'radial-gradient(ellipse at 34% 58%,rgba(70,212,154,.4),transparent 35%),radial-gradient(ellipse at 72% 34%,rgba(240,91,99,.3),transparent 37%)' : 'radial-gradient(ellipse at 50% 50%,rgba(130,170,150,.16),transparent 45%)'
 
-  return <div className={cn('map-scene', className)}>
-    <div ref={host} className="map-canvas" aria-label="Mapa interactivo de la Cordillera Blanca" />
+  return <div className={cn('map-scene', className)} style={{ position: 'relative', height: 'clamp(360px, 58vh, 640px)', minHeight: 360, overflow: 'hidden' }}>
+    <div ref={host} className="map-canvas" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-label="Mapa interactivo de la Cordillera Blanca" />
     <div className="map-weather-wash" style={{ backgroundImage: gradient }} />
     <div className="map-grid-overlay" />
     <div className="map-label map-label-huascaran"><span className="summit-dot" />HUASCARÁN <b>6.768 m</b></div>
